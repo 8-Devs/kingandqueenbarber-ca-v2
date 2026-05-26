@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://8-devs.github.io/kingandqueenbarber-ca-v2/sitemap.xml

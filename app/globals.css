@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Smooth scroll for anchor links */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian text-ivory font-sans antialiased selection:bg-champagne selection:text-obsidian;
+    /* Subtle warm vignette across the page — gives the dark feel depth */
+    background-image:
+      radial-gradient(ellipse at 50% -20%, rgba(212, 168, 87, 0.06), transparent 60%),
+      radial-gradient(ellipse at 50% 120%, rgba(212, 168, 87, 0.03), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* Headings use the display serif by default */
+  h1, h2, h3 {
+    @apply font-display text-ivory;
+  }
+
+  /* Better focus rings — gold, not browser-blue */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-champagne ring-offset-2 ring-offset-obsidian rounded-sm;
+  }
+}
+
+@layer components {
+  /* Editorial eyebrow label — small, gold, generous letter-spacing */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-sans font-medium uppercase tracking-eyebrow text-champagne;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block w-8 h-px bg-champagne/50;
+  }
+
+  /* Gold primary button — solid */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-champagne text-obsidian
+           font-sans font-medium text-sm tracking-wide uppercase
+           transition-all duration-300 ease-luxe
+           hover:bg-bronze hover:-translate-y-px;
+  }
+
+  /* Ghost outline button — for the dark canvas */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-ivory/20 text-ivory
+           font-sans font-medium text-sm tracking-wide uppercase
+           transition-all duration-300 ease-luxe
+           hover:border-champagne hover:text-champagne;
+  }
+
+  /* Hairline divider, gold */
+  .rule-gold {
+    @apply block h-px w-12 bg-champagne;
+  }
+
+  /* Container with consistent gutters */
+  .container-x {
+    @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Reveal-on-load fade — gentle, never bouncy */
+  .reveal {
+    @apply opacity-0 translate-y-3;
+    animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .reveal-delay-1 { animation-delay: 0.1s; }
+  .reveal-delay-2 { animation-delay: 0.2s; }
+  .reveal-delay-3 { animation-delay: 0.35s; }
+  .reveal-delay-4 { animation-delay: 0.5s; }
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative serif italic for accent words */
+.serif-italic {
+  @apply font-serif italic font-light;
+}
